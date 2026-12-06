@@ -19,7 +19,7 @@ $theme_uri = get_template_directory_uri();
 			<!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
 			<figure class="wp-block-image size-large coco-catalog-img-container">
 				<a href="<?php echo esc_url( home_url( '/categoria-producto/belleza/' ) ); ?>">
-					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-belleza.jpg' ); ?>" alt="Categoría Belleza - Coco Cherry Store"/>
+					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-belleza.webp' ); ?>" alt="Categoría Belleza - Coco Cherry Store"/>
 				</a>
 			</figure>
 			<!-- /wp:image -->
@@ -41,7 +41,7 @@ $theme_uri = get_template_directory_uri();
 			<!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
 			<figure class="wp-block-image size-large coco-catalog-img-container">
 				<a href="<?php echo esc_url( home_url( '/categoria-producto/moda/' ) ); ?>">
-					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-moda.jpg' ); ?>" alt="Categoría Moda - Coco Cherry Store"/>
+					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-moda.webp' ); ?>" alt="Categoría Moda - Coco Cherry Store"/>
 				</a>
 			</figure>
 			<!-- /wp:image -->
@@ -63,7 +63,7 @@ $theme_uri = get_template_directory_uri();
 			<!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
 			<figure class="wp-block-image size-large coco-catalog-img-container">
 				<a href="<?php echo esc_url( home_url( '/categoria-producto/hogar/' ) ); ?>">
-					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-hogar.jpg' ); ?>" alt="Categoría Hogar - Coco Cherry Store"/>
+					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-hogar.webp' ); ?>" alt="Categoría Hogar - Coco Cherry Store"/>
 				</a>
 			</figure>
 			<!-- /wp:image -->
@@ -85,7 +85,7 @@ $theme_uri = get_template_directory_uri();
 			<!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
 			<figure class="wp-block-image size-large coco-catalog-img-container">
 				<a href="<?php echo esc_url( home_url( '/categoria-producto/bijouterie/' ) ); ?>">
-					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-accesorios.jpg' ); ?>" alt="Categoría Accesorios - Coco Cherry Store"/>
+					<img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-accesorios.webp' ); ?>" alt="Categoría Accesorios - Coco Cherry Store"/>
 				</a>
 			</figure>
 			<!-- /wp:image -->

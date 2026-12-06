@@ -8,11 +8,11 @@
 $theme_uri = get_template_directory_uri();
 $p1_name = 'Protector Solar Oro 24K FPS 90+';
 $p1_link = home_url( '/shop/?s=Protector+Solar' );
-$p1_img  = $theme_uri . '/assets/images/fav-protector.jpg';
+$p1_img  = $theme_uri . '/assets/images/fav-protector.webp';
 
 $p2_name = 'Rizador de Pestañas Térmico y Perfilador de Cejas 2 en 1 Recargable USB';
 $p2_link = home_url( '/shop/?s=Rizador' );
-$p2_img  = $theme_uri . '/assets/images/fav-rizador.jpg';
+$p2_img  = $theme_uri . '/assets/images/fav-rizador.webp';
 
 if ( function_exists( 'wc_get_products' ) ) {
 	$q1 = wc_get_products(

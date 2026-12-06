@@ -369,8 +369,8 @@ function coco_theme_fallback_site_logo_render( $block_content, $block ) {
 		}
 	}
 
-	// Fallback garantizado: si aún no se configuró en medios, servir el logo de muestra predeterminado (default-logo.jpg).
-	$theme_logo = get_template_directory_uri() . '/assets/images/default-logo.jpg';
+	// Fallback garantizado: si aún no se configuró en medios, servir el logo de muestra predeterminado (default-logo.webp).
+	$theme_logo = get_template_directory_uri() . '/assets/images/default-logo.webp';
 	return sprintf(
 		'<div class="wp-block-site-logo"><a href="%s" class="custom-logo-link" rel="home"><img src="%s" class="custom-logo" width="115" height="56" alt="%s" style="width:115px;height:56px;max-height:56px;object-fit:contain;display:block;" /></a></div>',
 		esc_url( home_url( '/' ) ),
@@ -404,7 +404,7 @@ function coco_theme_fallback_custom_logo_html( $html ) {
 	}
 
 	if ( empty( $html ) ) {
-		$theme_logo = get_template_directory_uri() . '/assets/images/default-logo.jpg';
+		$theme_logo = get_template_directory_uri() . '/assets/images/default-logo.webp';
 		return sprintf(
 			'<a href="%s" class="custom-logo-link" rel="home"><img src="%s" class="custom-logo" width="115" height="56" alt="%s" style="width:115px;height:56px;max-height:56px;object-fit:contain;display:block;" /></a>',
 			esc_url( home_url( '/' ) ),
@@ -1919,11 +1919,11 @@ function coco_theme_star_products_shortcode() {
 	);
 	if ( ! empty( $query_sun ) ) {
 		$p1 = $query_sun[0];
-		$img1 = $p1->get_image_id() ? wp_get_attachment_image_url( $p1->get_image_id(), 'large' ) : get_template_directory_uri() . '/assets/images/fav-protector.jpg';
+		$img1 = $p1->get_image_id() ? wp_get_attachment_image_url( $p1->get_image_id(), 'large' ) : get_template_directory_uri() . '/assets/images/fav-protector.webp';
 		$link1 = get_permalink( $p1->get_id() );
 		$name1 = $p1->get_name();
 	} else {
-		$img1 = get_template_directory_uri() . '/assets/images/fav-protector.jpg';
+		$img1 = get_template_directory_uri() . '/assets/images/fav-protector.webp';
 		$link1 = home_url( '/shop/' );
 		$name1 = 'Protector Solar Oro 24K FPS 90+';
 	}
@@ -1938,11 +1938,11 @@ function coco_theme_star_products_shortcode() {
 	);
 	if ( ! empty( $query_riz ) ) {
 		$p2 = $query_riz[0];
-		$img2 = $p2->get_image_id() ? wp_get_attachment_image_url( $p2->get_image_id(), 'large' ) : get_template_directory_uri() . '/assets/images/fav-rizador.jpg';
+		$img2 = $p2->get_image_id() ? wp_get_attachment_image_url( $p2->get_image_id(), 'large' ) : get_template_directory_uri() . '/assets/images/fav-rizador.webp';
 		$link2 = get_permalink( $p2->get_id() );
 		$name2 = $p2->get_name();
 	} else {
-		$img2 = get_template_directory_uri() . '/assets/images/fav-rizador.jpg';
+		$img2 = get_template_directory_uri() . '/assets/images/fav-rizador.webp';
 		$link2 = home_url( '/shop/' );
 		$name2 = 'Rizador de Pestañas Térmico y Perfilador de Cejas 2 en 1 Recargable USB';
 	}
@@ -2813,11 +2813,11 @@ function coco_theme_get_default_home_content() {
 
 	$p1_name = 'Protector Solar Oro 24K FPS 90+';
 	$p1_link = home_url( '/shop/?s=Protector+Solar' );
-	$p1_img  = $theme_uri . '/assets/images/fav-protector.jpg';
+	$p1_img  = $theme_uri . '/assets/images/fav-protector.webp';
 
 	$p2_name = 'Rizador de Pestañas Térmico y Perfilador de Cejas 2 en 1 Recargable USB';
 	$p2_link = home_url( '/shop/?s=Rizador' );
-	$p2_img  = $theme_uri . '/assets/images/fav-rizador.jpg';
+	$p2_img  = $theme_uri . '/assets/images/fav-rizador.webp';
 
 	if ( function_exists( 'wc_get_products' ) ) {
 		$q1 = wc_get_products(
@@ -2910,7 +2910,7 @@ function coco_theme_get_default_home_content() {
 <!-- /wp:heading -->
 
 <!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-hero-stage-img-block"} -->
-<figure class="wp-block-image size-large coco-hero-stage-img-block"><a href="<?php echo esc_url( home_url( '/shop/?s=Protector+Solar' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/hero-sunscreen-beach.jpg' ); ?>" width="330" height="315" alt="Protector Solar Oro 24K FPS 90+ - Coco Cherry Store"/></a></figure>
+<figure class="wp-block-image size-large coco-hero-stage-img-block"><a href="<?php echo esc_url( home_url( '/shop/?s=Protector+Solar' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/hero-sunscreen-beach.webp' ); ?>" width="330" height="315" alt="Protector Solar Oro 24K FPS 90+ - Coco Cherry Store"/></a></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
@@ -3032,7 +3032,7 @@ function coco_theme_get_default_home_content() {
 <!-- wp:column {"className":"coco-catalog-card"} -->
 <div class="wp-block-column coco-catalog-card">
 <!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
-<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/belleza/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-belleza.jpg' ); ?>" alt="Categoría Belleza - Coco Cherry Store"/></a></figure>
+<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/belleza/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-belleza.webp' ); ?>" alt="Categoría Belleza - Coco Cherry Store"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:buttons {"className":"coco-catalog-pill-wrap"} -->
@@ -3048,7 +3048,7 @@ function coco_theme_get_default_home_content() {
 <!-- wp:column {"className":"coco-catalog-card"} -->
 <div class="wp-block-column coco-catalog-card">
 <!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
-<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/moda/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-moda.jpg' ); ?>" alt="Categoría Moda - Coco Cherry Store"/></a></figure>
+<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/moda/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-moda.webp' ); ?>" alt="Categoría Moda - Coco Cherry Store"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:buttons {"className":"coco-catalog-pill-wrap"} -->
@@ -3064,7 +3064,7 @@ function coco_theme_get_default_home_content() {
 <!-- wp:column {"className":"coco-catalog-card"} -->
 <div class="wp-block-column coco-catalog-card">
 <!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
-<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/hogar/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-hogar.jpg' ); ?>" alt="Categoría Hogar - Coco Cherry Store"/></a></figure>
+<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/hogar/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-hogar.webp' ); ?>" alt="Categoría Hogar - Coco Cherry Store"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:buttons {"className":"coco-catalog-pill-wrap"} -->
@@ -3080,7 +3080,7 @@ function coco_theme_get_default_home_content() {
 <!-- wp:column {"className":"coco-catalog-card"} -->
 <div class="wp-block-column coco-catalog-card">
 <!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-catalog-img-container"} -->
-<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/bijouterie/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-accesorios.jpg' ); ?>" alt="Categoría Accesorios - Coco Cherry Store"/></a></figure>
+<figure class="wp-block-image size-large coco-catalog-img-container"><a href="<?php echo esc_url( home_url( '/categoria-producto/bijouterie/' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/cat-accesorios.webp' ); ?>" alt="Categoría Accesorios - Coco Cherry Store"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:buttons {"className":"coco-catalog-pill-wrap"} -->
