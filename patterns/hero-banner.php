@@ -55,7 +55,7 @@ $theme_uri = get_template_directory_uri();
 				<!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-hero-stage-img-block"} -->
 				<figure class="wp-block-image size-large coco-hero-stage-img-block">
 					<a href="<?php echo esc_url( home_url( '/shop/?s=Protector+Solar' ) ); ?>">
-						<img src="<?php echo esc_url( $theme_uri . '/assets/images/hero-sunscreen-beach.jpg' ); ?>" alt="Protector Solar Oro 24K FPS 90+ - Coco Cherry Store"/>
+						<img src="<?php echo esc_url( $theme_uri . '/assets/images/hero-sunscreen-beach.jpg' ); ?>" width="330" height="315" alt="Protector Solar Oro 24K FPS 90+ - Coco Cherry Store"/>
 					</a>
 				</figure>
 				<!-- /wp:image -->

@@ -114,17 +114,17 @@
 			"fluid": true,
 			"fontFamilies": [
 				{
-					"fontFamily": "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif",
+					"fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
 					"name": "Sans Principal",
 					"slug": "sans"
 				},
 				{
-					"fontFamily": "'Poppins', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+					"fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
 					"name": "Display / Títulos",
 					"slug": "heading"
 				},
 				{
-					"fontFamily": "'Playfair Display', Georgia, serif",
+					"fontFamily": "Georgia, 'Times New Roman', 'Noto Serif', serif",
 					"name": "Serif Elegante / Colección",
 					"slug": "serif"
 				}

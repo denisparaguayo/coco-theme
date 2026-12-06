@@ -7,7 +7,7 @@ Description: Tema WordPress Full Site Editing (FSE) ultraligero y de alta conver
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.6.3
+Version: 1.6.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: coco-theme
@@ -985,7 +985,7 @@ body.admin-bar .coco-mobile-drawer-content {
 	position: relative;
 	width: 100%;
 	background: linear-gradient(135deg, rgba(255, 248, 240, 0.96) 0%, rgba(254, 243, 230, 0.94) 50%, rgba(255, 237, 219, 0.9) 100%),
-	            url('assets/images/hero-collection-bg.jpg') center center / cover no-repeat;
+	            url('assets/images/hero-collection-bg.webp') center center / cover no-repeat;
 	overflow: hidden;
 	border-bottom: 1px solid var(--coco-cream);
 	padding: 3.5rem 1.25rem;
@@ -1715,7 +1715,7 @@ ul.products::after,
 	margin-top: 0 !important;
 	margin-bottom: 0 !important;
 	background-color: #F6EFE4;
-	background-image: linear-gradient(90deg, rgba(251, 246, 238, 0.92) 0%, rgba(251, 246, 238, 0.65) 48%, rgba(251, 246, 238, 0) 72%), var(--coco-hero-bg, url('assets/images/hero-collection-bg.jpg'));
+	background-image: linear-gradient(90deg, rgba(251, 246, 238, 0.92) 0%, rgba(251, 246, 238, 0.65) 48%, rgba(251, 246, 238, 0) 72%), var(--coco-hero-bg, url('assets/images/hero-collection-bg.webp'));
 	background-size: cover;
 	background-position: center right;
 	background-repeat: no-repeat;
@@ -1765,7 +1765,7 @@ ul.products::after,
 }
 
 .coco-collection-title {
-	font-family: 'Playfair Display', Georgia, serif !important;
+	font-family: var(--wp--preset--font-family--serif) !important;
 	font-size: clamp(2.75rem, 5vw, 4.1rem) !important;
 	font-weight: 700 !important;
 	color: #161616 !important;
@@ -4366,7 +4366,7 @@ table.variations td.value {
 		right: 0 !important;
 		margin-left: calc(50% - 50vw) !important;
 		margin-right: calc(50% - 50vw) !important;
-		background-image: linear-gradient(90deg, rgba(251, 246, 238, 0.94) 0%, rgba(251, 246, 238, 0.82) 62%, rgba(251, 246, 238, 0.38) 100%), var(--coco-hero-bg, url('assets/images/hero-collection-bg.jpg'));
+		background-image: linear-gradient(90deg, rgba(251, 246, 238, 0.94) 0%, rgba(251, 246, 238, 0.82) 62%, rgba(251, 246, 238, 0.38) 100%), var(--coco-hero-bg, url('assets/images/hero-collection-bg.webp'));
 		background-position: 74% center;
 	}
 
@@ -4658,7 +4658,7 @@ table.variations td.value {
 	            transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
 	            visibility 0.38s;
 	pointer-events: none;
-	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-family: var(--wp--preset--font-family--sans);
 }
 
 .coco-sales-pop.is-visible {
@@ -5181,7 +5181,7 @@ p.coco-hero-featured-tag,
 	align-items: center !important;
 	background: #FEF2F2 !important;
 	color: #991B1B !important;
-	font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+	font-family: var(--wp--preset--font-family--sans) !important;
 	font-weight: 700 !important;
 	font-size: 0.72rem !important;
 	letter-spacing: 0.04em !important;
@@ -5192,7 +5192,7 @@ p.coco-hero-featured-tag,
 
 p.coco-serif-sub,
 .coco-serif-sub {
-	font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+	font-family: var(--wp--preset--font-family--sans) !important;
 	font-size: 0.84rem !important;
 	font-weight: 700 !important;
 	color: var(--coco-caramel, #B87B1D) !important;
@@ -5205,7 +5205,7 @@ p.coco-serif-sub,
 h3.coco-serif-title,
 .wp-block-heading.coco-serif-title,
 .coco-hero-spotlight-title {
-	font-family: 'Playfair Display', Georgia, serif !important;
+	font-family: var(--wp--preset--font-family--serif) !important;
 	font-size: 1.65rem !important;
 	font-weight: 700 !important;
 	line-height: 1.22 !important;
@@ -5853,7 +5853,7 @@ p.coco-review-author {
 	margin: 16px auto 32px auto;
 	padding: 0 8px;
 	box-sizing: border-box;
-	font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-family: var(--wp--preset--font-family--sans);
 }
 
 /* Tarjeta principal */
@@ -5947,7 +5947,7 @@ p.coco-review-author {
 }
 
 .coco-ty-title {
-	font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+	font-family: var(--wp--preset--font-family--sans);
 	font-size: 32px;
 	font-weight: 800;
 	color: var(--coco-gray-900);
@@ -5985,7 +5985,7 @@ p.coco-review-author {
 }
 
 .coco-ty-total-amount {
-	font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+	font-family: var(--wp--preset--font-family--sans);
 	font-size: 40px;
 	font-weight: 800;
 	color: var(--coco-gray-900);

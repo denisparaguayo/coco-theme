@@ -15,6 +15,9 @@ define( 'COCO_THEME_URI', get_template_directory_uri() );
 require_once COCO_THEME_DIR . '/inc/class-updater.php';
 new \Coco_Theme\Updater();
 
+// Optimizaciones de rendimiento (preload del LCP y dimensiones del hero).
+require_once COCO_THEME_DIR . '/inc/performance.php';
+
 /**
  * ==========================================================================
  * HELPERS DINÁMICOS Y MULTITIENDA (WHATSAPP, MARCA, CONTACTO)
@@ -901,20 +904,16 @@ function coco_theme_render_header_navigation( $block_content, $block ) {
 add_filter( 'render_block', 'coco_theme_render_header_navigation', 10, 2 );
 
 /**
- * Encolar hoja de estilos principal (style.css) y fuentes optimizadas.
+ * Encolar hoja de estilos principal (style.css).
+ *
+ * La tipografía usa las fuentes del sistema (theme.json), sin peticiones
+ * externas a Google Fonts.
  */
 function coco_theme_enqueue_assets() {
 	wp_enqueue_style(
-		'coco-theme-fonts',
-		'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap',
-		array(),
-		null
-	);
-
-	wp_enqueue_style(
 		'coco-theme-style',
 		get_stylesheet_uri(),
-		array( 'coco-theme-fonts' ),
+		array(),
 		COCO_THEME_VERSION
 	);
 }
@@ -1521,7 +1520,7 @@ function coco_theme_render_category_banner() {
 		return;
 	}
 
-	$default_bg  = COCO_THEME_URI . '/assets/images/hero-collection-bg.jpg';
+	$default_bg  = COCO_THEME_URI . '/assets/images/hero-collection-bg.webp';
 	$custom_bg   = get_theme_mod( 'coco_theme_shop_hero_bg', '' );
 	$bg_url      = ! empty( $custom_bg ) ? $custom_bg : $default_bg;
 
@@ -2784,21 +2783,14 @@ function coco_theme_render_variation_swatches_script() {
 add_action( 'wp_footer', 'coco_theme_render_variation_swatches_script', 25 );
 
 /**
- * Encolar fuentes y estilos principales también dentro del Editor de Bloques (Gutenberg)
+ * Encolar estilos principales también dentro del Editor de Bloques (Gutenberg)
  * para que al editar Páginas > Inicio se vea exactamente igual que en la portada real.
  */
 function coco_theme_enqueue_block_editor_styles() {
 	wp_enqueue_style(
-		'coco-theme-editor-fonts',
-		'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap',
-		array(),
-		null
-	);
-
-	wp_enqueue_style(
 		'coco-theme-editor-style',
 		get_stylesheet_uri(),
-		array( 'coco-theme-editor-fonts' ),
+		array(),
 		COCO_THEME_VERSION
 	);
 }
@@ -2918,7 +2910,7 @@ function coco_theme_get_default_home_content() {
 <!-- /wp:heading -->
 
 <!-- wp:image {"sizeSlug":"large","linkDestination":"custom","className":"coco-hero-stage-img-block"} -->
-<figure class="wp-block-image size-large coco-hero-stage-img-block"><a href="<?php echo esc_url( home_url( '/shop/?s=Protector+Solar' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/hero-sunscreen-beach.jpg' ); ?>" alt="Protector Solar Oro 24K FPS 90+ - Coco Cherry Store"/></a></figure>
+<figure class="wp-block-image size-large coco-hero-stage-img-block"><a href="<?php echo esc_url( home_url( '/shop/?s=Protector+Solar' ) ); ?>"><img src="<?php echo esc_url( $theme_uri . '/assets/images/hero-sunscreen-beach.jpg' ); ?>" width="330" height="315" alt="Protector Solar Oro 24K FPS 90+ - Coco Cherry Store"/></a></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
