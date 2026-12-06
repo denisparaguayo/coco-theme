@@ -7,7 +7,7 @@ Description: Tema WordPress Full Site Editing (FSE) ultraligero y de alta conver
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.6.4
+Version: 1.6.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: coco-theme
@@ -25,7 +25,7 @@ Tags: full-site-editing, e-commerce, block-patterns, custom-colors, wide-blocks
 	--coco-gold-hover: #B8820B;
 	--coco-gold-soft: #FEF9EE;
 	--coco-gold-light: #E2B268;
-	--coco-caramel: #B87B1D;
+	--coco-caramel: #A0650F;
 	--coco-cod-green: #16A34A;
 	--coco-cod-green-dark: #15803D;
 	--coco-whatsapp: #25D366;
@@ -63,8 +63,8 @@ Tags: full-site-editing, e-commerce, block-patterns, custom-colors, wide-blocks
 	--coco-green-soft: #4ADE80;
 	--coco-gold-pale: #DFC79C;
 	--coco-gold-warm: #C88A22;
-	--coco-gold-badge: #D89B37;
-	--coco-gold-deep: #B87F28;
+	--coco-gold-badge: #A0650F;
+	--coco-gold-deep: #A0650F;
 	--coco-gold-soft-dark: #9E743A;
 	--coco-rose-900: #991B1B;
 	--coco-gray-500: #6B7280;
@@ -202,6 +202,10 @@ body {
 }
 
 .coco-top-marquee-track a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+	padding-inline: 2px;
 	color: var(--coco-green-soft) !important;
 	text-decoration: underline !important;
 	font-weight: 800;
