@@ -195,6 +195,56 @@ function coco_theme_optimize_block_images( $block_content, $block ) {
 add_filter( 'render_block', 'coco_theme_optimize_block_images', 20, 2 );
 
 /**
+ * Carga Sign in with Google solo en las páginas donde se usa el botón.
+ *
+ * Site Kit imprime los scripts de Google Identity (incluido
+ * accounts.google.com/gsi/client, ~104 KB) en el pie de todas las páginas.
+ * El botón solo existe en wp-login.php, en Mi Cuenta y en el perfil de
+ * wp-admin, así que en el resto se bloquea el tag completo.
+ *
+ * @param bool $blocked Si el tag debe bloquearse.
+ * @return bool
+ */
+function coco_theme_conditional_siwg( $blocked ) {
+	// wp-admin (perfil: conectar/desconectar la cuenta de Google).
+	if ( is_admin() ) {
+		return false;
+	}
+
+	// wp-login.php (incluye las acciones de autenticación de Site Kit).
+	$is_login = function_exists( 'is_login' )
+		? is_login()
+		: ( isset( $GLOBALS['pagenow'] ) && 'wp-login.php' === $GLOBALS['pagenow'] );
+
+	if ( $is_login ) {
+		return false;
+	}
+
+	// Mi Cuenta de WooCommerce (formulario de acceso).
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		return false;
+	}
+
+	// Páginas que usen el bloque, el shortcode o wp_login_form.
+	if ( is_singular() ) {
+		$post = get_post();
+
+		if ( $post instanceof WP_Post ) {
+			$has_block = has_block( 'google-site-kit/sign-in-with-google', $post );
+
+			if ( $has_block
+				|| has_shortcode( $post->post_content, 'site_kit_sign_in_with_google' )
+				|| has_shortcode( $post->post_content, 'wp_login_form' ) ) {
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
+add_filter( 'googlesitekit_sign-in-with-google_tag_blocked', 'coco_theme_conditional_siwg' );
+
+/**
  * Agrega width/height a la imagen del producto destacado del hero.
  *
  * @param string $block_content Contenido renderizado del bloque.
