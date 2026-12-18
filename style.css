@@ -7,7 +7,7 @@ Description: Tema WordPress Full Site Editing (FSE) ultraligero y de alta conver
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.6.7
+Version: 1.6.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: coco-theme
@@ -301,7 +301,7 @@ body {
 	display: none;
 }
 
-/* Navegación central con íconos sobre etiquetas */
+/* Navegación central compacta (solo texto) */
 .coco-header-nav-center {
 	display: flex;
 	align-items: center;
@@ -313,7 +313,7 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 2.25rem;
+	gap: 1.5rem;
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -328,26 +328,21 @@ body {
 
 .coco-boutique-nav-list .coco-nav-link {
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	align-items: center;
-	gap: 4px;
 	text-decoration: none;
 	color: var(--coco-gray-700);
-	padding: 0.35rem 0.4rem 0.65rem;
+	padding: 0.5rem 0.1rem;
 	transition: all 0.2s ease;
 	position: relative;
 }
 
-.coco-boutique-nav-list .coco-nav-icon {
-	stroke: var(--coco-gray-600);
-	transition: stroke 0.2s ease, transform 0.2s ease;
-}
-
 .coco-boutique-nav-list .coco-nav-label {
-	font-size: 0.83rem;
+	font-size: 0.9rem;
 	font-weight: 500;
 	letter-spacing: -0.01em;
 	transition: color 0.2s ease;
+	white-space: nowrap;
 }
 
 /* Estados Hover y Activo: Tono Caramelo Dorado (var(--coco-caramel)) y barra indicadora inferior */
@@ -355,11 +350,6 @@ body {
 .coco-boutique-nav-list .coco-nav-item.active .coco-nav-label {
 	color: var(--coco-caramel);
 	font-weight: 600;
-}
-
-.coco-boutique-nav-list .coco-nav-item:hover .coco-nav-icon,
-.coco-boutique-nav-list .coco-nav-item.active .coco-nav-icon {
-	stroke: var(--coco-caramel);
 }
 
 .coco-boutique-nav-list .coco-nav-item.active .coco-nav-link::after {
