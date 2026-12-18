@@ -564,7 +564,7 @@ function coco_theme_render_boutique_nav() {
 
 	$current_req = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-	$output  = '<nav class="coco-header-nav-center" aria-label="Navegación Principal">';
+	$output  = '<nav class="coco-header-nav-center" aria-label="Navegación Principal" data-coco-nav="primary">';
 	$output .= '<ul class="coco-boutique-nav-list">';
 
 	foreach ( $items as $item ) {
@@ -634,7 +634,7 @@ function coco_theme_render_mobile_nav() {
 		return '';
 	}
 
-	$output = '<ul class="coco-mobile-nav-list">';
+	$output = '<ul class="coco-mobile-nav-list" data-coco-nav="mobile">';
 
 	foreach ( $items as $item ) {
 		$title        = esc_html( $item['title'] );
@@ -753,7 +753,8 @@ function coco_theme_render_header_navigation( $block_content, $block ) {
 	}
 
 	// 2. Si el bloque contiene la navegación central de la cabecera, inyectar el menú dinámico
-	if ( false !== strpos( $block_content, 'coco-boutique-nav-list' ) || false !== strpos( $block_content, 'coco-header-nav-center' ) ) {
+	// (omitir si ya fue inyectado: los bloques contenedores no deben reprocesar la salida)
+	if ( false === strpos( $block_content, 'data-coco-nav="primary"' ) && ( false !== strpos( $block_content, 'coco-boutique-nav-list' ) || false !== strpos( $block_content, 'coco-header-nav-center' ) ) ) {
 		$pattern = '/<nav\s+class="coco-header-nav-center"[^>]*>.*?<\/nav>/s';
 		if ( preg_match( $pattern, $block_content ) ) {
 			$block_content = preg_replace( $pattern, coco_theme_render_boutique_nav(), $block_content, 1 );
@@ -761,7 +762,8 @@ function coco_theme_render_header_navigation( $block_content, $block ) {
 	}
 
 	// 3. Si el bloque contiene la lista móvil de navegación, inyectar la lista dinámica
-	if ( false !== strpos( $block_content, 'coco-mobile-nav-list' ) ) {
+	// (omitir si ya fue inyectada: los bloques contenedores no deben reprocesar la salida)
+	if ( false === strpos( $block_content, 'data-coco-nav="mobile"' ) && false !== strpos( $block_content, 'coco-mobile-nav-list' ) ) {
 		$pattern_mob = '/<ul\s+class="coco-mobile-nav-list"[^>]*>.*?<\/ul>/s';
 		if ( preg_match( $pattern_mob, $block_content ) ) {
 			$block_content = preg_replace( $pattern_mob, coco_theme_render_mobile_nav(), $block_content, 1 );
